@@ -1,0 +1,54 @@
+@font-face {
+  font-family: 'Caskaydia Cove Nerd Font';
+  src: url('../assets/CaskaydiaCoveNerdFont-Regular.ttf') format('truetype');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  --slate-700: #5c6374;
+  --slate-500: #798298;
+  --slate-300: #8f8e92;
+  --bone: #f2eee4;
+  --ink: #2b303a;
+
+  --font-display: 'Caskaydia Cove Nerd Font', 'CaskaydiaCove NF', ui-monospace,
+    'Cascadia Code', Consolas, monospace;
+  --font-body: 'Caskaydia Cove Nerd Font', 'CaskaydiaCove NF', ui-monospace,
+    'Cascadia Code', Consolas, monospace;
+
+  color-scheme: dark;
+  font-family: var(--font-body);
+  line-height: 1.5;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background: var(--slate-500);
+}
+
+#root {
+  min-height: 100svh;
+}
+
+::selection {
+  background: var(--bone);
+  color: var(--ink);
+}
+
+:focus-visible {
+  outline: 2px solid var(--bone);
+  outline-offset: 3px;
+}
