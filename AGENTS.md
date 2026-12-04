@@ -53,8 +53,8 @@ bun run build
 | `src/SectionHeader.jsx` | Encabezado reutilizable de sección con reglas laterales. |
 | `src/TechMarquee.jsx` | Marquesina de tecnologías con iconos SVG inline. |
 | `src/techIcons.js` | Definición local de tecnologías e iconos SVG (Simple Icons / Devicon). |
-| `assets/` | Retrato (`image.png`), CV PDF y fuente local. |
-| `public/` | Favicons y archivos servidos en la raíz. |
+| `assets/` | Retrato original (`image.png`), CV PDF y fuente local. |
+| `public/` | Favicons y retrato optimizado (`portrait.webp`, `portrait.jpg`) servidos desde la raíz. |
 | `index.html` | Entrada HTML inglesa, metadatos y favicons. |
 | `es/index.html` | Entrada HTML española, metadatos y favicons. |
 | `vite.config.js` | Build multipágina: `index.html` y `es/index.html`. |
@@ -115,6 +115,10 @@ Reglas establecidas:
   monoespaciada, acentos slate/bone/ink.
 - El retrato va dentro de la tarjeta bone y tiene una insignia circular de Python
   superpuesta en la esquina inferior derecha.
+- El retrato se sirve desde `public/portrait.webp` (640×640, ~38 KB) con
+  `public/portrait.jpg` como fallback, no desde `assets/image.png`. Ambos HTML
+  hacen `preload` del WebP con `%BASE_URL%`. Mantener esa precarga y las
+  dimensiones explícitas para evitar demoras y saltos de layout.
 - La insignia usa SVG inline oficial de Python, fondo `--ink`, borde `--bone` y
   `pointer-events: none`. Es decorativa (`aria-hidden`).
 - En desktop (`min-width: 621px`) la insignia está en `right: 5%` y
@@ -247,9 +251,13 @@ personalizar cada repo nuevo.
   módulo; no crear objetos nuevos dentro del render si se toca ese efecto.
 - **Nombres de proyecto:** `CL_bot` es el repo, pero el título mostrado debe ser
   **CinemaBot**.
-- **Assets:** el CV y el retrato se importan desde `assets/`; Vite los procesa.
-  El PDF tiene caracteres Unicode en el nombre; no renombrar sin actualizar la
-  importación y el atributo `download`.
+- **Assets:** el CV se importa desde `assets/`; el retrato se sirve desde
+  `public/` para poder precargarlo desde el HTML. El PDF tiene caracteres
+  Unicode en el nombre; no renombrar sin actualizar la importación y el atributo
+  `download`.
+- **Retrato:** si se cambia la foto, regenerar `public/portrait.webp` y
+  `public/portrait.jpg` a 640×640 (el original es `assets/image.png`), manteniendo
+  el `preload` de ambos HTML y el fallback de `<picture>`.
 - No hay CI ni despliegue automático configurados. Revisar `git status` antes
   de asumir el estado del working tree.
 

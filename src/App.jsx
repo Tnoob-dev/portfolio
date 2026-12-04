@@ -1,6 +1,5 @@
 import { useEffect, useState } from 'react'
 import cvUrl from '../assets/cv-Cristian_Manuel_de_León_Monzón.pdf'
-import portrait from '../assets/image.png'
 import APP_CONTENT from './content'
 import Projects from './Projects'
 import SectionHeader from './SectionHeader'
@@ -8,6 +7,8 @@ import TechMarquee from './TechMarquee'
 import './App.css'
 
 const NAME = 'Cristian Manuel de León Monzón'
+const PORTRAIT_WEBP = `${import.meta.env.BASE_URL}portrait.webp`
+const PORTRAIT_FALLBACK = `${import.meta.env.BASE_URL}portrait.jpg`
 
 const DOWNLOAD_ICON = 'M19 9h-4V3H9v6H5l7 7 7-7zM5 18v2h14v-2H5z'
 
@@ -155,11 +156,19 @@ function App({ lang = 'en' }) {
                 inert={isFlipped ? true : undefined}
               >
                 <div className="portrait-wrap">
-                  <img
-                    className="portrait"
-                    src={portrait}
-                    alt={copy.portraitAlt}
-                  />
+                  <picture className="portrait-picture">
+                    <source srcSet={PORTRAIT_WEBP} type="image/webp" />
+                    <img
+                      className="portrait"
+                      src={PORTRAIT_FALLBACK}
+                      alt={copy.portraitAlt}
+                      width="640"
+                      height="640"
+                      loading="eager"
+                      fetchPriority="high"
+                      decoding="async"
+                    />
+                  </picture>
                   <span className="portrait-badge" aria-hidden="true">
                     <svg
                       viewBox="0.21 -0.077 110 110"
