@@ -80,9 +80,17 @@
   }
 }
 
+.portrait-wrap {
+  position: relative;
+  display: inline-flex;
+  line-height: 0;
+  transition: visibility 0s linear 720ms;
+}
+
 .portrait {
   position: relative;
   z-index: 1;
+  display: block;
   width: clamp(150px, 20vw, 210px);
   aspect-ratio: 1;
   object-fit: cover;
@@ -94,7 +102,36 @@
   transition: visibility 0s linear 720ms;
 }
 
-.content-card.is-flipped .portrait {
+.portrait-badge {
+  position: absolute;
+  right: clamp(2px, 0.5vw, 5px);
+  bottom: clamp(2px, 0.5vw, 5px);
+  z-index: 2;
+  display: grid;
+  place-items: center;
+  width: clamp(32px, 3.4vw, 42px);
+  aspect-ratio: 1;
+  border: 2px solid var(--bone);
+  border-radius: 50%;
+  background: var(--ink);
+  box-shadow: 0 7px 16px rgba(24, 28, 38, 0.26);
+  pointer-events: none;
+}
+
+.portrait-badge svg {
+  display: block;
+  width: 62%;
+  height: 62%;
+}
+
+@media (min-width: 621px) {
+  .portrait-badge {
+    right: 5%;
+    bottom: 8%;
+  }
+}
+
+.content-card.is-flipped .portrait-wrap {
   visibility: hidden;
   transition: visibility 0s linear 0s;
 }
@@ -911,7 +948,8 @@
   .card-inner,
   .card-flip-trigger,
   .language-switch,
-  .portrait {
+  .portrait,
+  .portrait-wrap {
     transition: none;
   }
 
@@ -977,7 +1015,7 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .portrait {
+  .portrait-wrap {
     --rise-distance: 72px;
     animation: rise-in 900ms cubic-bezier(0.16, 1, 0.3, 1) both;
   }
