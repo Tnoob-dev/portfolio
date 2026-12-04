@@ -176,7 +176,11 @@ La lógica está en `src/Projects.jsx`.
   `DISCARDED_REPOS`.
 - Repos descartados actualmente: `niri-dotfiles`, `Tnoob-dev`, `IMDB-scrapper`,
   `taker-userbot`, `BeautySecret-Catalogue`, `GamesAndCinema_bot`,
-  `Rick-And-Morty-App`, `Steam-Linux-Bot`, `Debian_VPS_Google_Shell`.
+  `Rick-And-Morty-App`, `Steam-Linux-Bot`, `Debian_VPS_Google_Shell`,
+  `register`.
+- La lista se compara sin distinguir mayúsculas/minúsculas y el fetch usa
+  `cache: 'no-store'` para que un cambio en la lista no quede oculto por la
+  caché del navegador.
 - `Satellite-Work` se inyecta siempre con etiqueta **Collab** si la API no lo
   devuelve; si la API lo devuelve, se usa el repo real.
 - Si el repo `portfolio` no aparece en la API, se inyecta una tarjeta

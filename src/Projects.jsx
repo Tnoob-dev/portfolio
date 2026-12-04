@@ -7,18 +7,22 @@ const PORTFOLIO_REPO_URL = 'https://github.com/Tnoob-dev/portfolio'
 const PORTFOLIO_REPO_PATTERN = /portfolio/i
 
 // Repositories explicitly removed from the portfolio. Any other public repo
-// returned by GitHub, including new ones, stays in the grid.
-const DISCARDED_REPOS = new Set([
-  'niri-dotfiles',
-  'Tnoob-dev',
-  'IMDB-scrapper',
-  'taker-userbot',
-  'BeautySecret-Catalogue',
-  'GamesAndCinema_bot',
-  'Rick-And-Morty-App',
-  'Steam-Linux-Bot',
-  'Debian_VPS_Google_Shell',
-])
+// returned by GitHub, including new ones, stays in the grid. Names are stored
+// lowercase and compared case-insensitively.
+const DISCARDED_REPOS = new Set(
+  [
+    'niri-dotfiles',
+    'Tnoob-dev',
+    'IMDB-scrapper',
+    'taker-userbot',
+    'BeautySecret-Catalogue',
+    'GamesAndCinema_bot',
+    'Rick-And-Morty-App',
+    'Steam-Linux-Bot',
+    'Debian_VPS_Google_Shell',
+    'register',
+  ].map((name) => name.toLowerCase()),
+)
 
 const PROJECT_CATEGORIES = {
   CL_bot: 'Other',
@@ -365,6 +369,7 @@ async function fetchAllRepos(signal) {
   while (true) {
     const response = await fetch(`${GITHUB_REPOS_URL}&page=${page}`, {
       signal,
+      cache: 'no-store',
       headers: { Accept: 'application/vnd.github+json' },
     })
 
@@ -399,7 +404,7 @@ function useGitHubProjects(lang, copy) {
           (repo) => repo.name.toLowerCase() === 'satellite-work',
         )
         const repoProjects = repos
-          .filter((repo) => !DISCARDED_REPOS.has(repo.name))
+          .filter((repo) => !DISCARDED_REPOS.has(repo.name.toLowerCase()))
           .map((repo) => normalizeRepo(repo, lang, copy))
         const projects = [
           ...(hasPortfolio ? [] : [makePortfolioPlaceholder(lang)]),
